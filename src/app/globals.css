@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f5f5f5;
+  --color-dark: #000000;
+  --color-text: #111111;
+  --color-text-muted: #6b7280;
+  --color-orange: #ea580c;
+  --color-orange-light: rgba(234, 88, 12, 0.12);
+  --color-accent-hover: #c2410c;
+  --color-grey-light: #e5e7eb;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font: 'Cairo', sans-serif;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  direction: rtl;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.section {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(16px);
+  padding-top: 72px;
+  padding-bottom: 1.5rem;
+}
+.section.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.section-content { max-width: 1100px; width: 92%; text-align: center; }
+
+/* Hero: توسيط عمودي وأفقي حتى على الموبايل (يتجاوز align-items: flex-start للـ .section) */
+.section.hero-section {
+  align-items: center;
+  justify-content: center;
+}
+.section-title {
+  font-size: clamp(1.35rem, 3.5vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 3px;
+  background: var(--color-orange);
+  border-radius: 2px;
+}
+.section-title-light { color: #fff; }
+.section-title-light::after { background: rgba(255,255,255,0.8); }
+
+/* أرقام تتحدث: أسود كامل بدون حواف بيضاء (padding العام + شريط العنوان + فجوات بين الأقسام) */
+.section.promise-section {
+  --promise-bg: #000000;
+  background-color: var(--promise-bg) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: -1px;
+  margin-bottom: -1px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  transition: transform 0.45s ease, opacity 0.2s ease;
+}
+.section.promise-section .promise-section-shell {
+  flex: 1 0 auto;
+  align-self: stretch;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  background-color: var(--promise-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-top: max(4rem, calc(env(safe-area-inset-top, 0px) + 3rem));
+  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 641px) {
+  .section.promise-section .promise-section-shell {
+    padding-top: max(4.5rem, calc(env(safe-area-inset-top, 0px) + 3.25rem));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.section::-webkit-scrollbar { width: 4px; }
+.section::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+.section::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.3); border-radius: 4px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .section {
+    padding-top: 64px;
+    padding-bottom: 1rem;
+    align-items: flex-start;
+    overflow-x: hidden;
+  }
+  .hero-section {
+    padding-top: 56px;
+  }
+  .section-content {
+    width: 96%;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+  .section-title {
+    font-size: clamp(1.15rem, 5.5vw, 1.5rem);
+    margin-bottom: 1rem;
+  }
+  /* قسم المشاكل: توسيط المحتوى عموديًا وأفقيًا على الهاتف */
+  .section.problems-section {
+    align-items: center;
+    justify-content: center;
+  }
+  .section.solution-section {
+    align-items: center;
+    justify-content: center;
+  }
+  .section.about-section {
+    align-items: center;
+    justify-content: center;
+  }
+  .section.comparison-section {
+    align-items: center;
+    justify-content: center;
+  }
+  .section.mission-section {
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+  }
+  .section.story-section {
+    align-items: stretch;
+    justify-content: center;
+    background: #000000;
+  }
+  .section.services-section {
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+  }
+  .section.promise-section {
+    align-items: stretch;
+    justify-content: center;
+  }
+  .section.promise-section .promise-section-shell {
+    padding-top: max(3.75rem, calc(env(safe-area-inset-top, 0px) + 2.75rem));
+    padding-bottom: max(1rem, calc(env(safe-area-inset-bottom, 0px) + 0.35rem));
+  }
+}
