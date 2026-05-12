@@ -26,7 +26,7 @@ export default function HeroSection({ active }: { active: boolean }) {
     return () => clearTimeout(id);
   }, [active, prefersReducedMotion]);
 
-  const title = 'انقل مبيعات متجرك من 20,000 إلى 80,000 دولار';
+  const title = 'انقل مبيعات متجرك من 20,000 إلى 80,000 دولار شهرياً';
   const subtitle =
     'نحن لا نركز على "إطلاق حملة" بل على بناء نظام مبيعات مستقر وقابل للتوسع';
 

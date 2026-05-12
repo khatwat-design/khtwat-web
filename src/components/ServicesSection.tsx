@@ -65,7 +65,7 @@ function ServiceCard({
   return (
     <Reveal active={active} delayMs={120 + globalIndex * 55}>
       <motion.div
-        className="problem-card relative flex h-full min-h-[100px] w-full flex-col items-center justify-center rounded-xl border border-white/10 bg-black p-2.5 pb-3.5 pt-6 text-center shadow-md transition-all hover:-translate-y-1 hover:border-white/15 hover:shadow-lg sm:min-h-[118px] sm:p-3 sm:pb-4 sm:pt-7"
+        className="problem-card relative flex min-h-[94px] w-full flex-col items-center justify-center rounded-xl border border-white/10 bg-black p-2.5 pb-3 pt-5 text-center shadow-md transition-all hover:-translate-y-1 hover:border-white/15 hover:shadow-lg sm:min-h-[118px] sm:p-3 sm:pb-4 sm:pt-7"
         variants={revealItemVariants}
         initial="hidden"
         animate={active ? 'visible' : 'hidden'}
@@ -74,10 +74,10 @@ function ServiceCard({
         <span className="absolute left-1/2 top-2 -translate-x-1/2 text-[0.6rem] font-bold text-orange sm:text-[0.65rem]">
           {svc.num}
         </span>
-        <h3 className="text-center text-[0.72rem] font-bold leading-snug text-white sm:text-[0.8rem]">
+        <h3 className="text-center text-[0.68rem] font-bold leading-snug text-white sm:text-[0.8rem]">
           {svc.title}
         </h3>
-        <p className="mt-1.5 max-w-full text-center text-[0.62rem] font-normal leading-relaxed text-white/75 sm:mt-2 sm:text-[0.72rem] md:text-[0.75rem]">
+        <p className="mt-1 max-w-full text-center text-[0.56rem] font-normal leading-relaxed text-white/75 sm:mt-2 sm:text-[0.72rem] md:text-[0.75rem]">
           {svc.desc}
         </p>
       </motion.div>
@@ -127,11 +127,11 @@ export default function ServicesSection({ active }: { active: boolean }) {
         </Reveal>
 
         {/* موبايل: 4 بطاقات ثم 4 مع نقاط وتبديل تلقائي (منطق قسم المقارنة) */}
-        <div className="w-full max-w-[min(100%,22rem)] sm:max-w-[min(100%,36rem)] md:hidden">
+        <div className="w-full max-w-[min(100%,21.5rem)] sm:max-w-[min(100%,36rem)] md:hidden">
           {prefersReducedMotion ? (
             <div className="flex flex-col gap-4">
               {SERVICE_PAGES.map((page, pi) => (
-                <div key={pi} className="grid grid-cols-2 gap-2.5">
+                <div key={pi} className="grid grid-cols-2 gap-2">
                   {page.map((svc, i) => (
                     <ServiceCard key={svc.num} svc={svc} active={active} globalIndex={pi * 4 + i} />
                   ))}
@@ -147,7 +147,7 @@ export default function ServicesSection({ active }: { active: boolean }) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="grid grid-cols-2 gap-2.5"
+                  className="grid grid-cols-2 gap-2"
                 >
                   {SERVICE_PAGES[activePage].map((svc, i) => (
                     <ServiceCard

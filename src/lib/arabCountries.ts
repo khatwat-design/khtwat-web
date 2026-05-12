@@ -50,3 +50,36 @@ export function dialForCountry(arName: string): string | undefined {
   if (!row?.dial) return undefined;
   return row.dial;
 }
+
+/** تلميح حقل الواتساب (بدون مفتاح الدولة) حسب الدولة */
+const WHATSAPP_PLACEHOLDERS: Partial<Record<string, string>> = {
+  العراق: '7XXXXXXXXX',
+  السعودية: '5XXXXXXXX',
+  'الإمارات العربية المتحدة': '5XXXXXXXX',
+  الكويت: '5XXXXXXXX',
+  قطر: '3XXXXXXXX',
+  البحرين: '3XXXXXXXX',
+  عُمان: '9XXXXXXXX',
+  مصر: '1XXXXXXXXX',
+  الأردن: '7XXXXXXXX',
+  فلسطين: '5XXXXXXXX',
+  لبنان: '3XXXXXXXX',
+  سوريا: '9XXXXXXXX',
+  اليمن: '7XXXXXXXX',
+  تونس: '2XXXXXXXX',
+  الجزائر: '5XXXXXXXX',
+  المغرب: '6XXXXXXXX',
+  ليبيا: '9XXXXXXXX',
+  السودان: '9XXXXXXXX',
+  موريتانيا: '2XXXXXXXX',
+  الصومال: '9XXXXXXXX',
+  جيبوتي: '7XXXXXXXX',
+  'جزر القمر': '3XXXXXXXX',
+  إريتريا: '7XXXXXXXX',
+  تشاد: '6XXXXXXXX',
+  'جنوب السودان': '9XXXXXXXX',
+};
+
+export function whatsappPlaceholderForCountry(arName: string): string {
+  return WHATSAPP_PLACEHOLDERS[arName] ?? 'أدخل الرقم بدون مفتاح الدولة';
+}

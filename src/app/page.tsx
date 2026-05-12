@@ -14,6 +14,7 @@ import ResultsSection from '@/components/ResultsSection';
 import StorySection from '@/components/StorySection';
 import ServicesSection from '@/components/ServicesSection';
 import ContactSection from '@/components/ContactSection';
+import FloatingCtaButton from '@/components/FloatingCtaButton';
 
 export default function HomePage() {
   const [storyUnlocked, setStoryUnlocked] = useState(false);
@@ -68,6 +69,7 @@ export default function HomePage() {
         <ServicesSection active={currentSection === 10} />
         <ContactSection active={currentSection === 11} />
       </main>
+      <FloatingCtaButton onClick={() => navigateToSection(11)} />
     </>
   );
 }

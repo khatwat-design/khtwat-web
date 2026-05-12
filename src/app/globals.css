@@ -184,3 +184,88 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     padding-bottom: max(1rem, calc(env(safe-area-inset-bottom, 0px) + 0.35rem));
   }
 }
+
+/* Premium entry animations for landing2 hero/services */
+@keyframes heroShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes gearEnter {
+  0% { transform: scale(0); opacity: 0; }
+  65% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes gearSpinY {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+@keyframes timelineDraw {
+  from { stroke-dasharray: 0 1; opacity: 0.2; }
+  to { stroke-dasharray: 1 0; opacity: 1; }
+}
+
+@keyframes timelineVerticalDraw {
+  from { height: 0%; opacity: 0.3; }
+  to { height: 100%; opacity: 1; }
+}
+
+@keyframes ringPulseOnce {
+  0% { box-shadow: 0 0 0 rgba(251,146,60,0); }
+  45% { box-shadow: 0 0 16px rgba(251,146,60,0.45); }
+  100% { box-shadow: 0 0 0 rgba(251,146,60,0); }
+}
+
+.hero-shimmer {
+  background-size: 200% auto;
+  animation: heroShimmer 1.2s ease-out 1;
+}
+
+.gear-enter {
+  animation: gearEnter 360ms ease-out 1;
+}
+
+.gear-spin-slow {
+  transform-style: preserve-3d;
+  animation: gearSpinY 10s linear infinite;
+}
+
+.timeline-draw {
+  stroke-dasharray: 1 0;
+  animation: timelineDraw 700ms ease-out 1;
+}
+
+.timeline-vertical-draw {
+  animation: timelineVerticalDraw 850ms ease-out 1 forwards;
+}
+
+.ring-pulse-once {
+  animation: ringPulseOnce 800ms ease-out 1;
+}
+
+@keyframes resultIconY {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+.result-icon-3d {
+  transform-style: preserve-3d;
+  animation: resultIconY 12s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-triple {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-33.333333%, 0, 0); }
+}
+
+@keyframes marquee-single {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-100%); }
+}
